@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-145425-04DF-WuLouZeroFreeNonRepdigitPINNLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ad0b1e3ad5016b0d99a220ac94f59ecfea3da226e270568d29818fde90834d02",
+      "source": {
+        "revision": "616fc6f6975b4654602b1cd1ebc7db8d4ca97675",
+        "path": "README.md",
+        "sha256": "e1e4a861631acd9d42e0acfac133fe17d30bf411da256f4df50d7d4a0d821cef",
+        "authors": [
+          "Huiling Wu",
+          "Senyue Lou"
+        ],
+        "locator": "Symmetry 18(1), article 186 (2026), Section 9, Question 4, second sentence (p. 13). The non-repdigit scope is specified by the closing paragraph of Section 6.3 (p. 10). Definition 1 is on p. 2.",
+        "prior_credit": "Huiling Wu and Senyue Lou posed the zero-free PINN question in their journal article. Trureturing subsequently formalized the complete length classification for the non-repdigit case in the result theorem of WuLouMixedZeroFreePINNLengths at the fixed revision cited below."
+      },
+      "reading": {
+        "en": {
+          "statement": "A permutation-invariant Niven number (PINN) is a positive integer such that every permutation of its decimal digits yields a Niven number, meaning a number divisible by the sum of its digits. A non-repdigit contains at least two distinct digit values. Following Wu and Lou's Question 4 and the discussion of repdigits in Section 6.3, prove that for every natural number $k\\ge 10$, there exists a $k$-digit zero-free non-repdigit PINN if and only if\n$$k\\in\\{12,15,18,21,24,42\\}.$$",
+          "title": "Wu–Lou classification of lengths of zero-free non-repdigit permutation-invariant Niven numbers",
+          "value": "Formalizing the complete classification resolves the existence question at every length from ten digits onward in the zero-free non-repdigit case, with both the existence at each listed length and the exclusion of every other length."
+        },
+        "zh": {
+          "statement": "排列不变尼文数（PINN）是指这样一个正整数，其十进制数字按任意方式排列后得到的数都是尼文数，即都能被自身的各位数字之和整除。非同数字数含有至少两种不同的数字值。依据 Wu 和 Lou 的问题 4 以及第 6.3 节对同数字数的讨论，证明对每个满足 $k\\ge 10$ 的自然数 $k$，存在一个恰有 $k$ 位、无零且非同数字的排列不变尼文数，当且仅当\n$$k\\in\\{12,15,18,21,24,42\\}.$$",
+          "title": "Wu–Lou 无零且非同数字的排列不变尼文数的位数分类",
+          "value": "将无零且非同数字情形的完整位数分类形式化，逐一回答从十位起各个位数的存在性问题，同时验证所列每个位数均可实现以及其余位数均不可实现。"
+        }
+      }
+    }
+  }
 }
