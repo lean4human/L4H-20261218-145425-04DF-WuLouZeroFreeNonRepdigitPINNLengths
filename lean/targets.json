@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "ad0b1e3ad5016b0d99a220ac94f59ecfea3da226e270568d29818fde90834d02",
       "source": {
-        "revision": "616fc6f6975b4654602b1cd1ebc7db8d4ca97675",
+        "revision": "4d7beb02167c85d645a27f167ece98e0cba74a94",
         "path": "README.md",
-        "sha256": "e1e4a861631acd9d42e0acfac133fe17d30bf411da256f4df50d7d4a0d821cef",
+        "sha256": "02c174ba5f4ad67faa36cdc56450d917e6079cf1d2544ac81b5f1f42971ccaa8",
         "authors": [
           "Huiling Wu",
           "Senyue Lou"
