@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the ordinary base-ten representation of a positive integer, with no leading zeros.",
+      "id": "decimal-representation",
+      "lean_fragment": "structure DecimalPINN where\n  digits : List Nat\n  nonempty : digits ≠ []\n  leading_ne_zero : digits.getLast nonempty ≠ 0\n  digit_lt_ten : ∀ x ∈ digits, x < 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Permute all its digit positions, retaining multiplicities, and interpret each resulting sequence at its ordinary decimal value, ignoring any leading zeros. Every permutation, including the original order, must be divisible by the same digit sum.",
+      "id": "every-permutation",
+      "lean_fragment": "  permutation_divisibility :\n    ∀ e : List Nat, e.Perm digits → digits.sum ∣ Nat.ofDigits 10 e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k$ ranges over all natural numbers with $k\\ge 10$.",
+      "id": "length-domain",
+      "lean_fragment": "  ∀ k : Nat, 10 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a $k$-digit zero-free non-repdigit PINN",
+      "id": "exact-length",
+      "lean_fragment": "    ((∃ d : DecimalPINN, d.digits.length = k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every digit belongs to $\\{1,2,\\ldots,9\\}$",
+      "id": "zero-free",
+      "lean_fragment": "(∀ a ∈ d.digits, 0 < a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A non-repdigit contains at least two distinct digit values.",
+      "id": "non-repdigit",
+      "lean_fragment": "(∃ a ∈ d.digits, ∃ b ∈ d.digits, a ≠ b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every natural number $k\\ge 10$, there exists a $k$-digit zero-free non-repdigit PINN if and only if\n$$k\\in\\{12,15,18,21,24,42\\}.$$",
+      "id": "exact-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : Nat, 10 ≤ k →\n    ((∃ d : DecimalPINN, d.digits.length = k ∧\n      (∀ a ∈ d.digits, 0 < a) ∧ (∃ a ∈ d.digits, ∃ b ∈ d.digits, a ≠ b)) ↔\n      k ∈ [12, 15, 18, 21, 24, 42])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d7beb02167c85d645a27f167ece98e0cba74a94",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the exact existence classification from ten digits onward. For each of the six allowed lengths it requires a positive decimal digit list containing at least two distinct nonzero digits and satisfying divisibility for every permutation. It also excludes every other length in the stated domain.",
+      "credit": "Huiling Wu and Senyue Lou posed the question in their 2026 article Permutation-Invariant Niven Numbers, in the second sentence of Question 4, with the non-repdigit context in the closing paragraph of Section 6.3. Trureturing subsequently formalized the complete classification for the non-repdigit case in its cited Lean theorem.",
+      "motivation": "Wu and Lou classified permutation-invariant Niven numbers through nine digits. They then asked about longer numbers without zero digits, having discussed repdigits separately. Requiring divisibility after every rearrangement makes this existence question a stringent constraint on digit multisets.",
+      "statement": "A permutation-invariant Niven number (PINN) is a positive integer such that every permutation of its decimal digits yields a Niven number, meaning a number divisible by the sum of its digits. A non-repdigit contains at least two distinct digit values. Following Wu and Lou's Question 4 and the discussion of repdigits in Section 6.3, prove that for every natural number $k\\ge 10$, there exists a $k$-digit zero-free non-repdigit PINN if and only if\n$$k\\in\\{12,15,18,21,24,42\\}.$$",
+      "title": "Wu–Lou classification of lengths of zero-free non-repdigit permutation-invariant Niven numbers"
+    },
+    "zh": {
+      "contribution": "冻结命题完整表达了十位起的存在性分类。它要求六个允许位数各有满足任意排列整除、至少含两种不同非零数字的正十进制数，并排除范围内的所有其他位数。",
+      "credit": "Huiling Wu 和 Senyue Lou 在二〇二六年的论文《Permutation-Invariant Niven Numbers》第九节问题四的第二句提出该问题，第六节第三小节末段明确了非同数字情形的背景。Trureturing 随后在所引 Lean 定理中形式化了非同数字情形的完整位数分类。",
+      "motivation": "Wu 和 Lou 对一至九位的排列不变尼文数进行了分类，在将同数字数另行讨论之后，询问更长的无零排列不变尼文数是否存在。要求任意数字排列都能整除，使这成为对数字重数及组合的严格限制条件。",
+      "statement": "排列不变尼文数（PINN）是指这样一个正整数，其十进制数字按任意方式排列后得到的数都是尼文数，即都能被自身的各位数字之和整除。非同数字数含有至少两种不同的数字值。依据 Wu 和 Lou 的问题 4 以及第 6.3 节对同数字数的讨论，证明对每个满足 $k\\ge 10$ 的自然数 $k$，存在一个恰有 $k$ 位、无零且非同数字的排列不变尼文数，当且仅当\n$$k\\in\\{12,15,18,21,24,42\\}.$$",
+      "title": "Wu–Lou 无零且非同数字的排列不变尼文数的位数分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-145425-04DF-WuLouZeroFreeNonRepdigitPINNLengths",
+  "review_scope": {
+    "boundary_cases": "The guard includes k equal to ten, which is excluded by the right-hand list, and excludes shorter lengths from the question. The list includes 12, 15, 18, 21, 24 and 42 exactly and rejects 11, 25, 41 and all lengths above 42. The mixed condition excludes every repdigit even if it is a PINN. Positivity of each digit precludes any zero in any permutation, so all permutations still have length k.",
+    "correspondence": {
+      "conclusion": "For every admissible k the existence of a zero-free non-repdigit decimal PINN of exactly k digits is equivalent to membership in the six-element length list 12, 15, 18, 21, 24, 42. Necessity excludes every other admissible length and sufficiency requires a genuine witness at each listed length.",
+      "correspondence": "Map a positive integer in its ordinary decimal representation to the reversed list of its digit positions. This map preserves length, multiplicities, sum, the presence of distinct values, and zero-freeness. Conversely the structure's nonempty list with nonzero last digit and entries below ten gives that unique positive integer through Nat.ofDigits 10. List.Perm ranges over precisely the possible reorderings of all positions. Each permutation has the same sum and evaluates at base ten, so the permutation_divisibility field is equivalent to Definition 1. The upstream and frozen DecimalPINN fields are identical. The conclusion of the upstream result for each k and its lower bound coincides term for term with the body of the frozen universally quantified proposition after identifying these structures.",
+      "definitions": "A positive decimal integer has a unique ordinary nonempty digit list with nonzero most significant digit, when stored least significant digit first. DecimalPINN uses just such a list of Nat values less than ten, and for every List.Perm of that list the digit sum divides its Nat.ofDigits 10 value. The list sum is invariant under permutation and deleting leading zeros preserves both sum and value.",
+      "hypotheses": "The natural number k is at least ten. The original digit list has length k, all digits are strictly positive and less than ten, and two entries with unequal values occur. There are no additional constraints on counts of each digit, sorting, primality or the permutation.",
+      "reviewer": "site-review-g66KEaEjk0V3WpP8DkjELaFTF1UhWnrTZb_Zoax2Sg8",
+      "scope": "This is the second sentence of Question 4 in the non-repdigit context established at the close of Section 6.3. It answers existence separately at every length from ten onward by a specified exact finite set. Section 4.2 concerns repdigits, the first sentence of Question 4 concerns generation algorithm efficiency, and other digit lengths and number bases are outside the requested scope. The 2026 article presents the question as open. The six-length answer is attributed to the later Trureturing result.",
+      "source_statement": "Huiling Wu and Senyue Lou, Permutation-Invariant Niven Numbers, Symmetry 18(1), article 186, published 19 January 2026, DOI 10.3390/sym18010186. Section 9, Question 4, second sentence, printed page 13, asks “Can we find PINNs without zeros for k ≥ 10?” The closing paragraph of Section 6.3, printed page 10, explicitly excepts repdigit PINNs. Definition 1, printed page 2, specifies every permutation of the decimal digits with leading zeros removed. The frozen manuscript and cited later theorem give an exact length classification for that mixed-digit existence question."
+    },
+    "dependencies": "The original article supplies the PINN definition, decimal convention, separation of repdigits and open-question wording. The frozen target imports Mathlib and uses Nat, List, List.Perm, List.sum, List.length, List.getLast and Nat.ofDigits. The full cited prior answer is D5.S1.Digit.Admissibility.WuLouMixedZeroFreePINNLengths.result in the fixed Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d. Its imported DecimalPINN structure in WuLouPermutationInvariantNivenDigitSum has exactly the target fields. Both local upstream files were compared byte for byte against blobs in that commit. This is a source-level correspondence review. Lean kernel verification and formal site admission are subsequent stages.",
+    "domains": "Natural-valued digits below ten are decimal digits. Strict positivity further restricts digits to one through nine. Natural-number length k has no upper restriction. Nonemptiness and the nonzero last digit enforce the canonical representation in least-significant-first order. Natural divisibility of the positive digit sum agrees with divisibility for positive ordinary integers.",
+    "nonvacuity": "The upstream witnesses for lengths 12, 15, 18, 21 and 24 use (27 minus k) divided by three copies of digit four and fill the other positions with digit one. The respective numbers of fours are five, four, three, two and one, and each remaining count is positive. Their sums are 27. Length 42 uses thirty-nine ones and three eights with sum 63. These witnesses preserve all positions and distinct digit values, and the cited proof establishes divisibility independently of their order. In particular the existential side is substantively inhabited at the six listed lengths.",
+    "preparer": "site-publication-4d7beb02167c85d645a27f167ece98e0cba74a94",
+    "reviewer": "site-review-g66KEaEjk0V3WpP8DkjELaFTF1UhWnrTZb_Zoax2Sg8",
+    "source_sha256": "02c174ba5f4ad67faa36cdc56450d917e6079cf1d2544ac81b5f1f42971ccaa8",
+    "target_digest": "ad0b1e3ad5016b0d99a220ac94f59ecfea3da226e270568d29818fde90834d02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Huiling Wu",
+      "Senyue Lou"
+    ],
+    "locator": "Symmetry 18(1), article 186 (2026), Section 9, Question 4, second sentence (p. 13). The non-repdigit scope is specified by the closing paragraph of Section 6.3 (p. 10). Definition 1 is on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Huiling Wu and Senyue Lou posed the zero-free PINN question in their journal article. Trureturing subsequently formalized the complete length classification for the non-repdigit case in the result theorem of WuLouMixedZeroFreePINNLengths at the fixed revision cited below.",
+    "revision": "4d7beb02167c85d645a27f167ece98e0cba74a94",
+    "sha256": "02c174ba5f4ad67faa36cdc56450d917e6079cf1d2544ac81b5f1f42971ccaa8"
+  },
+  "source_digest": "02c174ba5f4ad67faa36cdc56450d917e6079cf1d2544ac81b5f1f42971ccaa8",
+  "sources": {
+    "README.md": {
+      "sha256": "02c174ba5f4ad67faa36cdc56450d917e6079cf1d2544ac81b5f1f42971ccaa8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Decimal digits are stored least significant first, as in `Nat.ofDigits`.\nA PINN is positive and its digit sum divides the value of every permutation. -/\nstructure DecimalPINN where\n  digits : List Nat\n  nonempty : digits ≠ []\n  leading_ne_zero : digits.getLast nonempty ≠ 0\n  digit_lt_ten : ∀ x ∈ digits, x < 10\n  permutation_divisibility :\n    ∀ e : List Nat, e.Perm digits → digits.sum ∣ Nat.ofDigits 10 e\n\n/-- Wu and Lou's Question 4, restricted to zero-free non-repdigit PINNs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : Nat, 10 ≤ k →\n    ((∃ d : DecimalPINN, d.digits.length = k ∧\n      (∀ a ∈ d.digits, 0 < a) ∧ (∃ a ∈ d.digits, ∃ b ∈ d.digits, a ≠ b)) ↔\n      k ∈ [12, 15, 18, 21, 24, 42])\n",
+    "state": "preparing",
+    "target_digest": "ad0b1e3ad5016b0d99a220ac94f59ecfea3da226e270568d29818fde90834d02"
+  },
+  "target_id": "proposition"
+}
