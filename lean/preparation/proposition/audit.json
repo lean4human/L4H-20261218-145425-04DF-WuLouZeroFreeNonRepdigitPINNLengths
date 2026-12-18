@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list, an all-zero list, a digit ten or more, and a leading-zero original representation are excluded. A digit zero in another position is a valid ordinary decimal digit before the explicit zero-free restriction.",
+      "clause": "decimal-representation",
+      "conclusion": "The canonical list and corresponding positive decimal integer have the same digits, multiplicities, length and digit sum.",
+      "definitions": "List Nat with every value less than ten is the base-ten digit alphabet. Nonempty and getLast nonzero mean a canonical positive decimal representation in least-significant-first order.",
+      "dependencies": "Table 1 and Definition 1 on page 2, and the Mathlib natural-number decimal representation convention. The pinned upstream structure has the same fields.",
+      "hypotheses": "All digits are natural numbers below ten and the most significant digit is nonzero. The zero-free condition is imposed additionally in the target proposition.",
+      "nonvacuity": "For instance the twelve-digit list of seven ones and five fours has a positive value and meets these representation conditions.",
+      "quantifiers": "Each candidate d has a finite list of natural-valued digit positions.",
+      "scope_and_credit": "The frozen structure faithfully implements the original authors' ordinary decimal PINN definition, with the non-repdigit restriction later expressed in the proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a permitted list in the general definition has leading zeros, their deletion changes neither value nor sum. In the zero-free question none arise. Repeated digits cause no omission since every distinct rearrangement is still a permuted list.",
+      "clause": "every-permutation",
+      "conclusion": "The common digit sum divides the decimal value of each rearrangement, which is exactly the Niven property for each resulting number.",
+      "definitions": "List.Perm preserves all entries and their multiplicities. Nat.ofDigits 10 evaluates the least-significant-first decimal sequence, and List.sum is unchanged by permutation.",
+      "dependencies": "Definition 1, page 2, and the cited structure's identical permutation_divisibility field. The witness divisibility proof explicitly takes arbitrary e and its permutation proof.",
+      "hypotheses": "Only that e is a permutation of the original digit list is needed. Its length, digit bounds and sum follow from that relation.",
+      "nonvacuity": "The identity is always a permutation. For the twelve-digit witness with seven ones and five fours, all rearrangements have sum 27 and their decimal values are divisible by 27.",
+      "quantifiers": "For every list e whose List.Perm relation to digits holds, the divisibility assertion is required. This includes the identity permutation and every reordering with repeated digits.",
+      "scope_and_credit": "Wu and Lou define PINNs using universal decimal permutation invariance. The target retains that requirement verbatim in mathematical content.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to ten the guard applies. At k equal to nine it does not impose a classification. All larger k are in the domain.",
+      "clause": "length-domain",
+      "conclusion": "A separate biconditional is required at every admissible length, including arbitrarily large lengths.",
+      "definitions": "A natural number measures the number of positions in the decimal list. The lower bound is inclusive.",
+      "dependencies": "Question 4, second sentence, page 13, and the last paragraph of Section 6.3, page 10. The upstream result takes precisely k and hk with the same inequality.",
+      "hypotheses": "The only condition on k is 10 ≤ k.",
+      "nonvacuity": "Ten and each of the six listed lengths satisfy the guard, and the domain is infinite.",
+      "quantifiers": "For all natural numbers k, the implication applies when ten is at most k.",
+      "scope_and_credit": "Question 4's lower bound is the transition from the authors' classification through nine digits to the longer zero-free case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness of a different length cannot satisfy the equality. The witness at length 42 contains 39 ones and 3 eights.",
+      "clause": "exact-length",
+      "conclusion": "It represents existence at exactly k positions, matching the question about each k-digit number.",
+      "definitions": "Because digits has nonzero last digit, List.length is the ordinary decimal length. All permitted reorderings preserve length in the zero-free case.",
+      "dependencies": "Question 4 uses k-digit numbers in the context of Sections 6.3 and 9. The upstream witnesses theorem and result preserve digits.length exactly.",
+      "hypotheses": "The witness satisfies the structure fields and the zero-free and mixed conditions in the remainder of the conjunction.",
+      "nonvacuity": "For k equal to 12 the constructed seven ones and five fours have exactly twelve positions. The pinned witness theorem provides the corresponding length equalities at every allowed k.",
+      "quantifiers": "For each k covered by the outer implication, the left side requires existence of a DecimalPINN with digits.length equal to k.",
+      "scope_and_credit": "The later classification answers the existence question separately for each length in the original non-repdigit scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Digit zero is excluded, and digits one and nine are both admissible. The upper bound from the structure rules out ten.",
+      "clause": "zero-free",
+      "conclusion": "All digits lie between one and nine. Every permutation also consists solely of those digits.",
+      "definitions": "A natural number strictly positive and below ten is one of the nine nonzero decimal digits.",
+      "dependencies": "Section 9 Question 4 asks for PINNs without zeros. Section 6.3 describes the same scope. The upstream theorem uses identical positivity and translates its witness's zero nonmembership into that condition.",
+      "hypotheses": "The positivity assertion combines with digit_lt_ten from DecimalPINN.",
+      "nonvacuity": "The witnesses use ones and fours, or ones and eights, all strictly positive decimal digits.",
+      "quantifiers": "Every a belonging to the witness's digit list must satisfy 0 < a.",
+      "scope_and_credit": "The frozen clause directly formalizes the zero-free part of the published question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An all-ones numeral fails this existential condition even if its digit sum divides it. More than two distinct values are allowed, and repetitions of either witness value are allowed.",
+      "clause": "non-repdigit",
+      "conclusion": "Every qualifying witness is mixed-digit, excluding the separately treated repdigit class.",
+      "definitions": "A non-repdigit has at least two distinct digit values. The membership witnesses imply two distinct positions because the values differ.",
+      "dependencies": "Table 1 describes a repdigit. Section 4.2 treats repdigits separately. The closing paragraph of Section 6.3 on page 10 explicitly excepts repdigit PINNs. The upstream mixed condition has the identical existential formula.",
+      "hypotheses": "Both entries must come from the original list. The zero-free and decimal conditions still apply to both.",
+      "nonvacuity": "Every constructed witness in the upstream result uses two different positive digit values, with both multiplicities positive.",
+      "quantifiers": "There exist two values a and b in the same witness digits list with a unequal to b.",
+      "scope_and_credit": "The distinction is grounded directly in the article's discussion and explicitly retained in the frozen English and Chinese title, statement and assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length ten is forbidden by the classification. Lengths 12 and 42 are allowed, while 11 and 43 are forbidden. The biconditional excludes every other natural length from ten onward.",
+      "clause": "exact-classification",
+      "conclusion": "Necessity implies membership from any such PINN. Sufficiency supplies a PINN for each member of the list 12, 15, 18, 21, 24 and 42.",
+      "definitions": "List membership on the right is the finite set of six allowed values. The left side is precisely existence of a zero-free non-repdigit positive decimal PINN of length k.",
+      "dependencies": "Wu and Lou's Question 4 and the page 10 scope establish the question. The immutable Trureturing result at lines 556–571 supplies the complete answer and the registered prior-solution reference. Its DecimalPINN base structure is identical to the frozen local structure.",
+      "hypotheses": "Only the domain bound and the defined PINN, zero-free and non-repdigit conditions enter the classification.",
+      "nonvacuity": "For lengths 12, 15, 18, 21 and 24 the digit multisets consist of positive counts of ones and fours summing to 27. For length 42 the thirty-nine ones and three eights sum to 63. The cited witness construction proves every-permutation divisibility and the pinned necessity argument proves exclusion at all unlisted lengths.",
+      "quantifiers": "The biconditional holds for every k at least ten. Existence uses the full DecimalPINN structure and all witness predicates.",
+      "scope_and_credit": "The original 2026 paper poses the question. Trureturing receives credit for the subsequent complete answer. The two bilingual statements reproduce the same classification and the target quantifies over the full stated domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c93564c374e7a94569b9d08fa3e684fd144da4797deeda298622f5e2a3389a3",
+  "repository": "lean4human/L4H-20261218-145425-04DF-WuLouZeroFreeNonRepdigitPINNLengths",
+  "reviewer_operation": "site-review-g66KEaEjk0V3WpP8DkjELaFTF1UhWnrTZb_Zoax2Sg8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README.md and Target.lean have SHA-256 02c174ba5f4ad67faa36cdc56450d917e6079cf1d2544ac81b5f1f42971ccaa8 and ad0b1e3ad5016b0d99a220ac94f59ecfea3da226e270568d29818fde90834d02 respectively. The context gives revision 3, sourceRevision 4d7beb02167c85d645a27f167ece98e0cba74a94, the same targetDigest and awaiting_review. Content revision 3 bears the same permanent problem ID 04DF and its decoded leanStatement is byte-identical to the target. English and Chinese title, statement, assumptions and source, registration locator and prior credit all occur literally in the frozen README. The journal text is byte-identical to the layout extraction of the 14-page PDF. Page 1 identifies Huiling Wu and Senyue Lou, the 2026 journal article and publication date 19 January. Definition 1 on page 2 requires every decimal-digit permutation to give a Niven number after removing leading zeros. Section 4.2 on pages 3 and 4 discusses repdigits separately and the last paragraph of Section 6.3 on page 10 states, “Apart from the repdigit PINNs such as those in (1), no k-digit PINNs without zero digits have been found for k ≥ 10.” Section 9 on page 13 asks in Question 4, “Can we find PINNs without zeros for k ≥ 10?” These passages jointly identify the zero-free non-repdigit existence question. The exact list is the later Trureturing answer. The original reference has the matching DOI, both original authors as origin.proposers, sourceYear 2026, role open-as-of and asOf 2026-01-19, which is supported by the article’s publication date and open-problem heading. The second reference has role prior-solution and the pinned Trureturing file URL, with the complete result declaration in its English and Chinese locators. The local upstream file and its imported DecimalPINN definition equal the corresponding blobs at the cited immutable revision. The result on lines 556 through 571 proves both implications for arbitrary k with 10 ≤ k. Necessity normalizes the digits by their common divisor and uses the full permutation condition to rule out all lengths outside the list. Sufficiency constructs positive mixed witnesses at every listed length. The frozen target's data fields and proposition agree exactly with these definitions and hypotheses. Both languages express the positive decimal object, every permutation, non-repdigit restriction, exact length, lower bound and biconditional with the same six integers. Parsing the actual content.json strings using the locked KaTeX 0.19.1 archive after SHA-512 verification succeeded for all 13 occurrences of mathematics (English statement 3, English assumptions 3, Chinese statement 4, Chinese assumptions 3). The source and reference locators, titles, subject labels, credit and value are plain text and match the article and cited result. Registration kind open-question and tags number-theory, research-paper and open-question represent the original article. The proof citation credits Trureturing for the later complete answer. The fixed source identity, scope and every requisite clause support source approval.",
+  "source_digest": "02c174ba5f4ad67faa36cdc56450d917e6079cf1d2544ac81b5f1f42971ccaa8",
+  "target_id": "proposition"
+}
